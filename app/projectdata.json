@@ -2,8 +2,8 @@
   {
     "id": 10,
     "title": "Vende Mas",
-    "description": "A full-stack app built to help small businesses and sellers grow sales — with features for inventory, customer tracking, and sales insights. The project lives in its own repository; this case study covers the problem it solves, technical approach, and outcomes.",
-    "shortDescription": "Sales and growth app for small businesses — inventory, customer tracking, and sales insights. Case study and technical overview.",
+    "description": "A full-stack app built to help small businesses and sellers grow sales with features for inventory, customer tracking, and sales insights. The project lives in its own repository; this case study covers the problem it solves, technical approach, and outcomes.",
+    "shortDescription": "Sales and growth app for small businesses covering inventory, customer tracking, and sales insights. Case study and technical overview.",
     "image": "/VendeMasPic.png",
     "link": "/projects/vende-mas",
     "github": "",
@@ -12,7 +12,7 @@
   {
     "id": 9,
     "title": "Tifo Market",
-    "description": "As a growth engineer, I built an immersive full-stack e-commerce platform for the Dallas Tifo Market, a football memorabilia community in Dallas, Texas. The site features a cinematic scroll-driven landing page powered by GSAP ScrollTrigger with parallax effects, clip-path video reveals, and infinite marquee galleries. The integrated shop includes category-filtered product browsing, a persistent shopping cart, and Stripe-powered checkout. The platform drives community engagement by showcasing events, a social media feed, and tournament promotions — translating culture-driven storytelling into a conversion-optimized digital experience.",
+    "description": "As a growth engineer, I built an immersive full-stack e-commerce platform for the Dallas Tifo Market, a football memorabilia community in Dallas, Texas. The site features a cinematic scroll-driven landing page powered by GSAP ScrollTrigger with parallax effects, clip-path video reveals, and infinite marquee galleries. The integrated shop includes category-filtered product browsing, a persistent shopping cart, and Stripe-powered checkout. The platform drives community engagement by showcasing events, a social media feed, and tournament promotions, translating culture-driven storytelling into a conversion-optimized digital experience.",
     "shortDescription": "Full-stack e-commerce platform for a Dallas football memorabilia community, featuring cinematic scroll animations, Stripe checkout, and a product catalog.",
     "image": "https://portfolioprojectsol.s3.us-east-2.amazonaws.com/Hero.jpg",
     "link": "https://www.dallastifomarket.com/",
@@ -44,7 +44,7 @@
     "title": "VidaBevidasProject",
     "description": "As a growth engineer, I developed a comprehensive, full-stack booking platform for a mobile bartender service. The site was engineered to drive business growth through optimized conversion funnels, featuring a professional video showcasing the client's expertise and written reviews to build trust. The booking system integrates Prisma + MongoDB + NodeMailer to streamline customer acquisition and automate email communications, translating technical implementation into measurable business growth.",
     "shortDescription": "Full-stack booking platform for a mobile bartender service with automated emails and conversion-optimized design.",
-    "image": "https://newportv2.s3.us-east-2.amazonaws.com/desktopvida.png",
+    "image": "/projects/vida-bebidas.jpg",
     "link": "https://vida-bebidas-project.vercel.app/",
     "github": "https://github.com/Oscarl214/VidaBebidasProject-",
     "technologies": ["NextUI", "Vercel", "DaisyUI", "Framer Motion", "AWS", "TypeScript", "TailwindCSS", "Prisma", "MongoDB", "NodeMailer"]

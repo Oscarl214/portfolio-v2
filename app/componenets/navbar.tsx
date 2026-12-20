@@ -1,164 +1,202 @@
 'use client';
-import Image from 'next/image';
-import Logo from '../../public/ol-logo.png';
-import Switcher from '../motionanimations/switcher';
-import {
-  Navbar,
-  NavbarBrand,
-  NavbarMenuToggle,
-  NavbarMenuItem,
-  NavbarMenu,
-  NavbarContent,
-  NavbarItem,
-  Button,
-} from '@nextui-org/react';
-import React, { useState } from 'react';
+
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { saveAs } from 'file-saver';
-import { motion } from 'framer-motion';
-import { FaFilePdf } from 'react-icons/fa6';
+import { usePathname } from 'next/navigation';
+import { motion, AnimatePresence } from 'framer-motion';
+import { IoArrowUpOutline, IoMenuOutline, IoCloseOutline } from 'react-icons/io5';
+
+const NAV_LINKS = [
+  { label: 'Work', href: '/projects' },
+  { label: 'Story', href: '/story' },
+  { label: 'Contact', href: '/contact' },
+];
 
 const Navigation = () => {
-  const variants = {
-    open: { opacity: 1, x: 0 },
-    closed: { opacity: 0, x: '-100%' },
-  };
+  const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
-  const saveFile = () => {
-    saveAs('/OscarLealResume2026V2.pdf', 'OscarLealResume2026V2.pdf');
-  };
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
 
-  const menuItems = ['Home', 'Projects', 'Blogs', 'Gallery','Contact'];
+  const isStoryLight = pathname === '/story' && !scrolled;
 
   return (
-    <Navbar
-      isMenuOpen={isMenuOpen}
-      onMenuOpenChange={setIsMenuOpen}
-      className="navbar font-open"
-    >
-      <NavbarContent className="sm:hidden" justify="center">
-        <NavbarMenuToggle
-          aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
-        />
-      </NavbarContent>
-
-<Link href={'/'}>
-
-      <NavbarContent className="sm:hidden " justify="center">
-        <NavbarBrand>
-          <Image src={Logo} alt="Logo" width={45} height={55} priority style={{ width: 'auto', height: 'auto' }} />
-        </NavbarBrand>
-      </NavbarContent>
-</Link>
-      <NavbarContent className="hidden sm:flex gap-4" justify="start">
-        <NavbarBrand className="hidden lg:flex">
-<Link href={'/'}>
-          <Image src={Logo} alt="Logo" width={45} height={55} priority style={{ width: 'auto', height: 'auto' }} />
-      </Link>
-        </NavbarBrand>
-      </NavbarContent>
-      <NavbarContent className="hidden sm:flex gap-4 " justify="center">
-        <NavbarItem className="hover:text-green-500">
-          <Link color="foreground" href="/">
-            Home
-          </Link>
-        </NavbarItem>
-        <NavbarItem className="hover:text-green-500">
-          <Link color="foreground" href="/projects" prefetch={true}>
-            Projects
-          </Link>
-        </NavbarItem>
-        <NavbarItem className="hover:text-green-500">
-          <Link color="foreground" href="/blogs">
-            Blog
-          </Link>
-        </NavbarItem>
-        <NavbarItem className="hover:text-green-500">
-          <Link color="foreground" href="/gallery">
-            Gallery
-          </Link>
-        </NavbarItem>
-        <NavbarItem className="hover:text-green-500">
-          <Link color="foreground" href="/contact">
-            Contact
-          </Link>
-        </NavbarItem>
-        {/* <NavbarItem
-          onClick={saveFile}
-          className="hover:text-green-500 cursor-pointer"
-        >
-          Resume
-        </NavbarItem> */}
-      </NavbarContent>
-
-      <NavbarContent justify="end">
-        <NavbarItem className=" lg:flex sm:flex gap-4">
-          <Switcher />
-        </NavbarItem>
-        <NavbarItem
-          onClick={saveFile}
-          className="hover:text-green-500 cursor-pointer"
-        >
-          Resume
-        </NavbarItem>
-      </NavbarContent>
-
-      <NavbarMenu className="flex items-center justify-center ">
-        {menuItems.map((item, index) => (
-          <NavbarMenuItem
-            key={`${item}-${index}`}
-            onClick={() => setIsMenuOpen(false)}
-            className="hover:text-green-500"
+    <>
+      <header
+        className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-500 ${
+          scrolled
+            ? 'bg-alpine-obsidian/80 backdrop-blur-xl border-b border-white/[0.08] py-4'
+            : 'bg-transparent py-6'
+        }`}
+      >
+        <div className="max-w-[1380px] mx-auto px-6 md:px-10 flex items-center justify-between">
+          {/* Left: Wordmark */}
+          <Link
+            href="/"
+            className="group inline-flex items-center gap-3 focus:outline-none"
           >
-            {item === 'Home' ? (
-              <Link href="/" as="/">
-                <motion.div
-                  initial={{ y: -50, opacity: 0 }}
-                  animate={{ x: 0, opacity: 1 }}
-                  whileHover={{ scale: 1.1 }}
-                  transition={{
-                    ease: 'easeInOut',
-                    duration: 0.75,
-                    delay: 0.25,
-                  }}
-                  className="p-2 border-b hover:border-green-500"
+            <span
+              className={`text-sm md:text-[15px] font-semibold tracking-tight transition-colors ${
+                isStoryLight
+                  ? 'text-alpine-ink'
+                  : 'text-alpine-cream'
+              }`}
+            >
+              Oscar Leal
+            </span>
+            <span
+              className={`hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-alpine-gold transition-transform duration-300 group-hover:scale-125`}
+            />
+            <span
+              className={`hidden lg:inline-block font-mono text-[11px] uppercase tracking-[0.18em] ${
+                isStoryLight
+                  ? 'text-alpine-ink/60'
+                  : 'text-alpine-cream/55'
+              }`}
+            >
+              Front-End &amp; Growth
+            </span>
+          </Link>
+
+          {/* Right: Minimalist Editorial Navigation */}
+          <nav className="hidden md:flex items-center gap-8">
+            {NAV_LINKS.map((item) => {
+              const active =
+                pathname === item.href ||
+                (item.href === '/projects' &&
+                  (pathname?.startsWith('/projects') ||
+                    pathname?.startsWith('/martech')));
+
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`relative text-sm tracking-tight transition-colors duration-300 ${
+                    active
+                      ? 'text-alpine-gold font-medium'
+                      : isStoryLight
+                      ? 'text-alpine-ink/80 hover:text-alpine-ink'
+                      : 'text-alpine-cream/75 hover:text-alpine-cream'
+                  }`}
                 >
-                  {item}
-                </motion.div>
-              </Link>
+                  {item.label}
+                  {active && (
+                    <motion.span
+                      layoutId="nav-underline"
+                      className="absolute -bottom-1.5 left-0 right-0 h-[1.5px] bg-alpine-gold"
+                    />
+                  )}
+                </Link>
+              );
+            })}
+
+            <a
+              href="/OscarLealResume2026V2.pdf"
+              download="OscarLealResume2026V2.pdf"
+              className={`inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.14em] px-3.5 py-2 rounded-full border transition-all duration-300 ${
+                isStoryLight
+                  ? 'border-alpine-ink/20 text-alpine-ink hover:bg-alpine-ink hover:text-alpine-cream'
+                  : 'border-white/15 text-alpine-cream/90 hover:border-alpine-gold hover:text-alpine-gold'
+              }`}
+            >
+              <span>Resume</span>
+              <IoArrowUpOutline className="rotate-45 text-xs" />
+            </a>
+          </nav>
+
+          {/* Mobile Menu Trigger */}
+          <button
+            type="button"
+            aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'}
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className={`md:hidden p-2 rounded-full border transition-colors ${
+              isStoryLight
+                ? 'border-alpine-ink/20 text-alpine-ink'
+                : 'border-white/15 text-alpine-cream bg-alpine-obsidian/40 backdrop-blur-md'
+            }`}
+          >
+            {mobileOpen ? (
+              <IoCloseOutline className="text-xl" />
             ) : (
-              <Link
-                className="w-full"
-                color={
-                  index === 2
-                    ? 'warning'
-                    : index === menuItems.length - 1
-                    ? 'danger'
-                    : 'foreground'
-                }
-                href={`/${item.toLowerCase()}`}
-              >
-                <motion.div
-                  initial={{ y: -50, opacity: 0 }}
-                  animate={{ x: 0, opacity: 1 }}
-                  whileHover={{ scale: 1.1 }}
-                  transition={{
-                    ease: 'easeInOut',
-                    duration: 0.75,
-                    delay: 0.25,
-                  }}
-                  className="p-2 border-b hover:border-green-500"
-                >
-                  {item}
-                </motion.div>
-              </Link>
+              <IoMenuOutline className="text-xl" />
             )}
-          </NavbarMenuItem>
-        ))}
-      </NavbarMenu>
-    </Navbar>
+          </button>
+        </div>
+      </header>
+
+      {/* Mobile Full-Screen Editorial Drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-[95] bg-alpine-obsidian/98 backdrop-blur-2xl flex flex-col justify-between px-8 pt-28 pb-12 md:hidden"
+          >
+            <div className="flex flex-col gap-6">
+              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-alpine-gold">
+                Navigation
+              </p>
+              <Link
+                href="/"
+                className="text-4xl font-semibold tracking-tight text-alpine-cream hover:text-alpine-gold transition-colors"
+              >
+                Home
+              </Link>
+              {NAV_LINKS.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="text-4xl font-semibold tracking-tight text-alpine-cream hover:text-alpine-gold transition-colors"
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <a
+                href="/OscarLealResume2026V2.pdf"
+                download="OscarLealResume2026V2.pdf"
+                className="inline-flex items-center gap-2 text-2xl font-serif italic text-alpine-gold mt-2"
+              >
+                Download Resume ↗
+              </a>
+            </div>
+
+            <div className="border-t border-white/10 pt-6 flex items-center justify-between text-xs font-mono text-alpine-mist">
+              <span>DALLAS, TEXAS</span>
+              <div className="flex gap-5">
+                <a
+                  href="https://www.linkedin.com/in/oscar-l-8371a512a/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-alpine-gold transition-colors"
+                >
+                  LinkedIn
+                </a>
+                <a
+                  href="https://github.com/Oscarl214"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-alpine-gold transition-colors"
+                >
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 };
 
