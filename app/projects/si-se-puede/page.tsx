@@ -3,6 +3,8 @@
 import React from 'react';
 import Image from 'next/image';
 import CaseStudyShell from '@/app/componenets/case-study/CaseStudyShell';
+import SiseDataFlowDiagram from '@/app/componenets/case-study/SiseDataFlowDiagram';
+import SiseDemoVideo from '@/app/componenets/case-study/SiseDemoVideo';
 
 const SISE_TOKENS = [
   { name: 'Verde', token: 'bg/brand · action/primary', hex: '#0F763C', note: '5.7:1 AA w/ white', darkText: false },
@@ -19,13 +21,12 @@ const SiSePuedeHero = () => (
       <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:min-h-[420px] w-full overflow-hidden rounded-sm border border-white/10 bg-black">
         <Image
           src="/projects/si-se-puede/sise-cover.png"
-          alt="SISE Limón tub and SI SE PUEDE shaker bottle on a running track"
+          alt="SISE Limón hydration tub and shaker bottle on an outdoor running track"
           fill
           priority
           sizes="(max-width: 1024px) 100vw, 660px"
           className="object-cover object-center"
         />
-        {/* Signature 5px Mexico Tricolor Accent Bar */}
         <div
           aria-hidden="true"
           className="absolute inset-x-0 top-0 h-1.5"
@@ -35,7 +36,7 @@ const SiSePuedeHero = () => (
           }}
         />
         <div className="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/10 font-mono text-[10px] uppercase tracking-[0.18em] text-alpine-cream">
-          Hecho en Dallas · EN / ES Platform
+          Direct Client · EN / ES Platform
         </div>
       </div>
 
@@ -44,13 +45,13 @@ const SiSePuedeHero = () => (
         <div className="relative aspect-[16/9] lg:aspect-[16/9.5] w-full overflow-hidden rounded-sm border border-white/10 bg-[#F4F0EC]">
           <Image
             src="/projects/si-se-puede/figma-welcome-journey.png"
-            alt="SISE Journey 1 Welcome Series: 4 HTML emails and 2 SMS/MMS touchpoints in Figma"
+            alt="SISE Journey 1 Welcome Series showing 4 HTML emails and 2 SMS/MMS touchpoints in Figma"
             fill
             priority
             sizes="(max-width: 1024px) 50vw, 460px"
             className="object-cover object-top"
           />
-          <span className="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full bg-alpine-obsidian/80 backdrop-blur-md font-mono text-[10px] uppercase tracking-[0.15em] text-alpine-goldLight">
+          <span className="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full bg-alpine-obsidian/85 backdrop-blur-md font-mono text-[10px] uppercase tracking-[0.15em] text-alpine-goldLight">
             10 Email + SMS Journeys
           </span>
         </div>
@@ -58,13 +59,13 @@ const SiSePuedeHero = () => (
         <div className="relative aspect-[16/9] lg:aspect-[16/9.5] w-full overflow-hidden rounded-sm border border-white/10 bg-[#F4F0EC]">
           <Image
             src="/projects/si-se-puede/figma-foundations.png"
-            alt="SISE Email Design System Foundations: Color tokens, typography ramp, spacing scale, and build rules"
+            alt="SISE Email Design System Foundations showing WCAG AA color tokens, typography ramp, spacing scale, and HTML email rules"
             fill
             priority
             sizes="(max-width: 1024px) 50vw, 460px"
             className="object-cover object-top"
           />
-          <span className="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full bg-alpine-obsidian/80 backdrop-blur-md font-mono text-[10px] uppercase tracking-[0.15em] text-alpine-goldLight">
+          <span className="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full bg-alpine-obsidian/85 backdrop-blur-md font-mono text-[10px] uppercase tracking-[0.15em] text-alpine-goldLight">
             Figma Tokenized System
           </span>
         </div>
@@ -91,7 +92,7 @@ const SiSePuedeHero = () => (
             </span>
             <span
               className={`font-mono text-[10px] ${
-                swatch.darkText ? 'text-[#123D2E]/80' : 'text-white/80'
+                swatch.darkText ? 'text-[#123D2E]/85' : 'text-white/85'
               }`}
             >
               {swatch.hex}
@@ -112,138 +113,96 @@ const SiSePuedeHero = () => (
 export default function SiSePuedeCaseStudyPage() {
   return (
     <CaseStudyShell
-      kicker="Full-Stack Web, Email & Design System"
+      kicker="Direct Client Implementation"
       year="2026"
       title="Sí Se Puede (SISE)"
-      hook="Built the end-to-end digital growth surface for a Dallas Latino-owned hydration brand with bilingual landing pages, 30 lifecycle emails & 10 SMS/MMS flows, and a WCAG-verified Figma design system."
+      hook="End-to-end client implementation connecting bilingual Next.js landing pages with Klaviyo, Shopify, PostHog, Google Calendar, and 10 automated email and SMS flows."
       liveUrl="https://www.sisepuedeshop.com/"
       githubUrl="https://github.com/sisepuede214/sisepuedelandingpage"
       meta={[
-        { label: 'Brand', value: 'Sí Se Puede (SISE) · Dallas, TX' },
-        { label: 'Scope', value: 'Landing Pages · Email/SMS · Figma System' },
-        { label: 'Role', value: 'Front-End & Growth Engineer' },
-        { label: 'Scale', value: '4+ Live Surfaces · 30 Emails + 10 SMS' },
+        { label: 'Client', value: 'Sí Se Puede (SISE) · Dallas, TX' },
+        { label: 'Relationship', value: 'Direct Client Implementation' },
+        { label: 'Role', value: 'Freelance Developer' },
+        { label: 'Deliverables', value: '4+ Web Surfaces · 30 Emails + 10 SMS' },
       ]}
       customHero={<SiSePuedeHero />}
       sections={[
         {
-          eyebrow: 'Overview',
-          title: 'One unified growth engine from grassroots 5K runs to the inbox',
+          eyebrow: 'Problem',
+          title: 'Requirements for a unified bilingual web, CRM, and launch setup',
           paragraphs: [
-            'Sí Se Puede (SISE, "Hydration for the Cultura") is a Dallas-based, Latino-owned electrolyte drink brand rooted in community endurance running, from La Bandera 5K runs across Dallas, Houston, Austin, and San Antonio to the Moab 240 ultramarathon that inspired its Founders 240 launch.',
-            'Instead of splitting web development, CRM architecture, and email creative across separate contractors, I owned the entire digital funnel end to end: bilingual (EN/ES) Next.js 16 campaign landing pages, server-side Klaviyo & Shopify integrations, opt-in PostHog funnel tracking, event-day load testing, and a tokenized Figma Email Design System powering 10 automated lifecycle journeys and campaigns.',
+            // TODO: Add specific client kickoff requirements, constraints, or launch timeline details if you want them documented here.
+            'Sí Se Puede (SISE) is a Dallas-based, Latino-owned electrolyte brand built around community endurance running—from La Bandera 5K runs across Dallas, Houston, Austin, and San Antonio to the Moab 240 ultramarathon behind its Founders 240 launch.',
+            'Ahead of launch and live 5K activations, the brand needed one bilingual (English/Spanish) setup to capture finish-line QR signups, display live Founders 240 pre-order progress from Shopify, publish community run schedules, and trigger automated email and SMS follow-ups. Splitting web builds, CRM plumbing, analytics, and email design across disconnected tools would create duplicate profiles, missing event attribution, and promos sent to people who had already ordered.',
           ],
-          callout: {
-            title: 'Why this architecture matters',
-            body: 'Every runner scanning a finish-line QR code enters one coherent system with the same brand tokens, bilingual voice, automatic per-event Klaviyo segmentation, and real-time Shopify purchase suppression so community members never receive stale promos after they convert.',
-          },
         },
         {
-          eyebrow: 'Landing Pages & Web Engineering',
-          title: 'Bilingual (EN/ES) Next.js 16 multi-surface campaign platform',
+          eyebrow: 'My role',
+          title: 'Direct client implementation from requirements through launch',
           paragraphs: [
-            'Engineered a high-speed Next.js 16 + React 19 + Tailwind CSS v4 platform (sisepuedeshop.com) with middleware-driven English/Spanish locale routing, Accept-Language detection, and persistent cookie switching across four distinct growth surfaces:',
+            'I worked directly with the SISE team to define implementation requirements and build the full stack end to end: bilingual Next.js 16 landing pages, server-side Klaviyo and Shopify integrations, Google Calendar scheduling, consent-gated PostHog analytics, a tokenized Figma email design system, 10 automated Klaviyo email/SMS journeys, and pre-launch k6 load testing.',
           ],
+        },
+        {
+          eyebrow: 'What I built',
+          title: 'Next.js landing pages, CRM & commerce integrations, email/SMS flows, and load testing',
           cards: [
             {
-              title: 'Founders 240 Live Shopify Tracker',
-              body: 'Dedicated /founders and /founders/welcome launch pages querying Shopify Admin GraphQL for unique non-cancelled "Pre-Order" customers (minus internal exclusions) with 60-second unstable_cache ISR, an animated #001 to #240 progress bar, live member chips, sold-out waitlist fallback, and private community onboarding.',
+              title: 'Bilingual Next.js 16 Landing Pages',
+              body: 'Built sisepuedeshop.com with Next.js 16, React 19, TypeScript, and Tailwind CSS v4, using middleware Accept-Language detection and persistent cookie switching across /[locale] (waitlist & manifesto), /founders & /founders/welcome, /photos & /mundial-5k (QR event capture), and /run (Community Run Hub).',
             },
             {
-              title: 'QR Event Capture Pages (/photos & /mundial-5k)',
-              body: 'Rapid-turn event landing pages deployed for La Bandera (Dallas, Houston, Austin, San Antonio), Mundial 5K × Hyphen, 214 Run Club, and the BMW Marathon Shakeout Run, featuring an RGB-glitch SISE Limón product tub tease, per-event Klaviyo list routing, and direct Shopify UTM handoff.',
+              title: 'Klaviyo Server-Side Capture Pipeline',
+              body: 'Built /api/subscribe, /api/touchpoint, and /api/founders-visit routes with E.164 phone normalization, 409 duplicate-profile patching, backdated email + SMS consent bulk-subscribe jobs to per-event lists (mundial_5K, la_bandera_houston, 214runclub, bmw_shakeout_run), and repeat-visit attribution.',
             },
             {
-              title: 'Live Community Run Hub (/run)',
-              body: 'Server-rendered run schedule backed by Google Calendar via Apps Script. Automatically unwraps Google redirect, Eventbrite, and Drive share image URLs, builds one-click "Add to Google Calendar" links, and intercepts ?go=1 in Next.js middleware for instant QR-to-RSVP redirects.',
+              title: 'Shopify Admin GraphQL & Google Calendar',
+              body: 'Connected /founders to Shopify Admin GraphQL with a 60-second unstable_cache ISR query counting unique non-cancelled "Pre-Order" customers for the live #001–#240 tracker and sold-out fallback, plus UTM handoff to Shopify checkout. Connected /run to Google Calendar via Apps Script with ?go=1 middleware QR-to-RSVP redirects.',
             },
             {
-              title: 'Core Waitlist & Manifesto (/[locale])',
-              body: 'Cinco de Mayo pre-order countdown, community video manifesto, returning-visitor identity recognition (SignupGate), and tracked social/conversion CTAs styled with the signature 5px Mexico tricolor bar.',
+              title: 'Opt-In PostHog Funnel Analytics',
+              body: 'Initialized posthog-js with opt_out_capturing_by_default behind a persistent consent banner, tracking $pageview → signup_form_started → signup_submitted → signup_success → identify(email), language_switched, and CTA click attribution.',
             },
-          ],
-        },
-        {
-          eyebrow: 'CRM, Analytics & Event-Day Load Testing',
-          title: 'Klaviyo server pipeline, opt-in PostHog funnels & k6 stress testing',
-          paragraphs: [
-            'Event-day QR drops compress hundreds of mobile signups into a tight finish-line window. I engineered the backend capture routes and instrumentation specifically for messy real-world traffic and strict privacy compliance:',
           ],
           bullets: [
             {
-              label: '3-Step Server-Side Klaviyo API (/api/subscribe)',
-              text: 'Validates email and normalizes US/international phone numbers to E.164, resolves 409 duplicate-profile conflicts via automatic profile patching, submits backdated email + SMS consent bulk-subscribe jobs to source-specific Klaviyo lists (mundial_5K, la_bandera_houston, 214runclub, bmw_shakeout_run), and logs custom landing_touchpoint events.',
+              label: 'Tokenized 600px Figma Email Design System',
+              text: 'Authored 15 WCAG AA semantic color variables (Verde #0F763C, Verde Noche #123D2E, Rojo #C32D27, Hueso #F4F0EC, Negro #010101), 10 typography styles with Arial fallbacks, 12 reusable component sets, and documented 600px table-based HTML build rules with EN/ES module parity.',
             },
             {
-              label: 'Return-Visit & Founders Attribution',
-              text: 'Built /api/touchpoint and /api/founders-visit routes so repeat QR scans and /founders visits (both known and anonymous visitor_id sessions) enrich Klaviyo profiles with last_touchpoint, visited_founders_page, language, and UTM context.',
+              label: '30 HTML Emails + 10 SMS/MMS Touchpoints Across 10 Flows',
+              text: 'Built Journey 1 Welcome Series (4 emails + 2 SMS/MMS with purchase exit), Journey 2 Abandoned Cart (3 emails + 4-hour SMS), Journey 3 Post-Purchase (3 emails + delivery-day SMS), Journey 4 & 5 Upsell/Day-25 Restock & Win-Back (5 emails + 2 SMS/MMS), Journey 6 Newsletter/Promos (3 emails + 2 SMS/MMS), and brand/community campaigns (Meet SISE non-buyer series with dynamic suppression, Buyers, Athlete Spotlight, and BMW Marathon Shakeout Run).',
             },
             {
-              label: 'Strict Opt-In PostHog Product Analytics',
-              text: 'Initialized posthog-js with opt_out_capturing_by_default behind a persistent consent banner, capturing $pageview → signup_form_started → signup_submitted → signup_success → identify(email) plus language_switched and CTA click attribution.',
+              label: 'Pre-Launch k6 Event-Day Load Testing',
+              text: 'Wrote tests/k6/event-day-load.js with two scenarios (hobby_plan and capacity_probe up to 110 VUs) modeling 2,000+ finish-line QR scans across 95 minutes (75% ES / 25% EN, 40% SMS opt-in, 25% repeat visits) to check p95/p99 latency and Klaviyo rate limits before race day.',
             },
-            {
-              label: 'k6 Event-Day Load Testing (tests/k6/event-day-load.js)',
-              text: 'Built two realistic k6 scenarios (hobby_plan baseline and capacity_probe up to 110 VUs) modeling 2,000+ 5K runners across a 95-minute race timeline, heavily skewed Spanish (75% ES / 25% EN) with 40% SMS opt-in and 25% same-day return visits, to measure p95/p99 latency and Klaviyo 3× fan-out rate limits before race day.',
-            },
+          ],
+          customContent: <SiseDemoVideo variant="light" />,
+        },
+        {
+          eyebrow: 'How the systems connect',
+          title: 'Data flow across Next.js, Klaviyo, Shopify, Google Calendar, and PostHog',
+          paragraphs: [
+            'Every runner scanning a finish-line QR code or visiting the Founders 240 page enters one connected data flow. Next.js API routes normalize contact data and route signups into source-specific Klaviyo lists, Shopify powers live pre-order inventory and purchase suppression, Google Calendar drives the run schedule, and PostHog measures funnel conversion only after explicit consent.',
+          ],
+          customContent: <SiseDataFlowDiagram variant="light" />,
+        },
+        {
+          eyebrow: 'Result',
+          title: 'Launch-ready bilingual web and retention platform',
+          paragraphs: [
+            // TODO: Add verified post-launch SISE metrics (total signups, conversion rate, Founders 240 pre-orders, or email/SMS engagement).
+            'Launched four live bilingual web surfaces on sisepuedeshop.com wired directly to Klaviyo, Shopify, PostHog, and Google Calendar, alongside 30 email templates, 10 SMS/MMS touchpoints across 10 automated Klaviyo flows, and a WCAG AA Figma design system shared between web and email.',
+            'Running k6 event-day simulations before race day validated API behavior under burst QR traffic and confirmed Klaviyo rate-limit headroom prior to live 5K activations.',
           ],
         },
         {
-          eyebrow: 'Figma Design System',
-          title: 'Tokenized 600px HTML email & brand system built from scratch',
+          eyebrow: 'What I learned',
+          title: 'Building for messy real-world event traffic from day one',
           paragraphs: [
-            'To make sure every lifecycle flow and rapid-turn event campaign ships fast without visual drift, I authored the complete SISE Email Design System in Figma, bridging brand direction straight into production HTML email and the web /run hub.',
-          ],
-          cards: [
-            {
-              title: '15 WCAG AA Semantic Color Variables',
-              body: 'Defined semantic tokens (bg/canvas, bg/brand, text/heading, text/body, action/primary, border/default) grounded in Verde (#0F763C, 5.7:1 white contrast), Verde Noche (#123D2E), Rojo (#C32D27, 5.6:1 white / 4.9:1 on Hueso), Hueso (#F4F0EC), and Negro (#010101), accented by the 8px Mexico Tricolor divider.',
-            },
-            {
-              title: '10 Typography Styles & Email Fallbacks',
-              body: 'Built a full typographic ramp from Display (48px Archivo Black Italic, mirroring the SISE wordmark) and Archivo Bold subheads/buttons down to Inter 16px body and 12px legal, paired with safe Arial Black and Arial email fallbacks.',
-            },
-            {
-              title: '12 Reusable Component Sets + Animated Strips',
-              body: 'Componentized Button (Primary, Secondary, Outline), Spacer (16/32/48), Divider, Header (Centered & Logo+Link), Hero (Image & Brand), Text Block (Left & Center), Product Card, Two Column, Footer, and 3 animated brand Logo-Strip GIF banners.',
-            },
-            {
-              title: 'Strict 600px HTML Email Build Spec',
-              body: 'Documented table-based inline CSS rules, 40px desktop / 20px mobile gutters with <480px stacking, bulletproof 48px+ cell buttons, live text only (no baked copy), 2× retina asset sizing (1200×640 hero, 500×500 product), Klaviyo unsubscribe compliance, and EN/ES module parity.',
-            },
-          ],
-          callout: {
-            title: 'Cross-channel system payoff',
-            body: 'The exact same visual grammar (Verde hero blocks, 8px tricolor rules, Archivo Black Italic headlines, and 0px square-corner bulletproof CTAs) carries directly from Figma emails into the /run Next.js landing page, keeping web and inbox unmistakably one brand.',
-          },
-        },
-        {
-          eyebrow: 'Lifecycle Email & SMS Architecture',
-          title: '30 HTML emails + 10 SMS/MMS touchpoints across 10 journeys',
-          paragraphs: [
-            'Built out the entire Klaviyo retention and campaign ecosystem in Figma and production templates, engineered to convert through community, real run photography, and product proof rather than heavy discounting:',
-          ],
-          bullets: [
-            {
-              label: 'Journey 1 · Welcome Series (4 Emails + 2 SMS/MMS)',
-              text: 'W1 Welcome + First Run, W2 Built by the Culture, W3 Meet SISE Limón (How to SISE), and W4 Social Proof over 7 days, paired with an immediate opt-in SMS, Day 5 run-invite MMS, and automatic flow exit on first purchase.',
-            },
-            {
-              label: 'Journey 2 & 3 · Abandoned Cart & Post-Purchase (6 Emails + 2 SMS)',
-              text: '3-step cart recovery (AC1 to AC3 + 4-hour SMS nudge) and 3-step buyer onboarding (PP1 Gracias, PP2 How to SISE, PP3 Check-In + delivery-day SMS).',
-            },
-            {
-              label: 'Journey 4 & 5 · Upsell, Restock & Win-Back (5 Emails + 2 SMS/MMS)',
-              text: 'Shaker cross-sell (UC1), Day 25-of-30 replenishment email + MMS (UC2) timed to the 30-serving tub cycle, and a 3-touch sunset/win-back flow (WB1 to WB3 + SMS).',
-            },
-            {
-              label: 'Journey 6 · Newsletter & Promotions (3 Emails + 2 SMS/MMS)',
-              text: 'Modular editorial newsletter (La Carta), Shaker Drop launch email + MMS, Small Business Saturday, and day-before community run SMS reminders.',
-            },
-            {
-              label: 'Brand & Community Campaigns (12 Emails + 2 MMS)',
-              text: 'Meet SISE 3-part non-buyer series (dynamically suppressing <14-day subscribers, 90+ day unengaged, and mid-series buyers), Buyers Campaign (B1 to B3 + customer-only MMS), Athlete Spotlight Journey (Jeo, Dev, Martin, Juan + Pick Your Pack), and the BMW Marathon Shakeout Run Eventbrite email + MMS synced with /photos and /run.',
-            },
+            // TODO: Review and personalize this takeaway in your own words.
+            'Shipping a live client implementation across web, commerce, and CRM reinforced how much reliability comes from handling operational edge cases early: normalizing phone numbers to E.164, patching duplicate 409 Klaviyo profiles cleanly, gating analytics on user consent, and testing burst QR traffic before an actual 5K finish line.',
           ],
         },
       ]}
@@ -252,32 +211,32 @@ export default function SiSePuedeCaseStudyPage() {
       gallery={[
         {
           src: '/projects/si-se-puede/figma-foundations.png',
-          alt: 'SISE Email Design System Foundations in Figma',
+          alt: 'SISE Email Design System Foundations board in Figma',
           caption: '01 · Foundations: 15 WCAG AA Tokens, Type Ramp, Spacing & Build Rules',
         },
         {
           src: '/projects/si-se-puede/figma-components.png',
-          alt: 'SISE Reusable Figma Email Component Library',
+          alt: 'SISE reusable 600px Figma email component library',
           caption: '02 · Components: 12 Reusable 600px Email Modules & Animated Strips',
         },
         {
           src: '/projects/si-se-puede/figma-welcome-journey.png',
-          alt: 'SISE Journey 1 Welcome Series: 4 Emails and 2 SMS/MMS',
+          alt: 'SISE Journey 1 Welcome Series showing 4 emails and 2 SMS/MMS touchpoints',
           caption: '03 · Journey 1: Welcome Series (4 Emails + 2 SMS/MMS, Purchase Exit)',
         },
         {
           src: '/projects/si-se-puede/figma-launch-campaign.png',
-          alt: 'SISE Meet SISE 3-Part Non-Buyer Campaign',
+          alt: 'SISE Meet SISE 3-part non-buyer campaign with dynamic suppression rules',
           caption: '04 · Meet SISE: 3-Part Non-Buyer Series with Dynamic Auto-Suppression',
         },
         {
           src: '/projects/si-se-puede/figma-athlete-spotlight.png',
-          alt: 'SISE Athlete Spotlight Journey featuring Jeo, Dev, Martin, and Juan',
+          alt: 'SISE Athlete Spotlight Journey featuring community runners Jeo, Dev, Martin, and Juan',
           caption: '05 · Athlete Spotlight Journey: 4 Crew Features + Pick Your Pack',
         },
         {
           src: '/projects/si-se-puede/figma-bmw-shakeout.png',
-          alt: 'SISE BMW Marathon Shakeout Run Email and MMS Campaign',
+          alt: 'SISE BMW Marathon Shakeout Run synced email and MMS campaign',
           caption: '06 · BMW Marathon Shakeout Run: Synced Event Email + MMS Activation',
         },
       ]}
@@ -296,9 +255,9 @@ export default function SiSePuedeCaseStudyPage() {
         'HTML/CSS Email',
       ]}
       nextProject={{
-        title: 'Abercrombie × NFL',
-        subtitle: 'CeeDee Lamb Fort Worth Activation · Geo-targeted email & push',
-        href: '/martech/af-x-nfl',
+        title: 'Abercrombie & Fitch: Responsys to Cordial',
+        subtitle: 'Enterprise ESP migration across 1M+ global subscribers and 4 regions',
+        href: '/martech/responsys-to-cordial',
       }}
     />
   );

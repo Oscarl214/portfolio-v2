@@ -9,7 +9,7 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion';
-import { IoArrowDown, IoArrowForward } from 'react-icons/io5';
+import { IoArrowDown, IoArrowUpOutline } from 'react-icons/io5';
 
 interface Particle {
   x: number;
@@ -230,7 +230,7 @@ const MountainHero3D = () => {
       {/* Bottom meadow gradient so Oscar and the golden peaks stay unobstructed */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[52%] md:h-[58%] z-[5] bg-gradient-to-t from-alpine-obsidian via-alpine-obsidian/80 md:via-alpine-obsidian/75 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] md:h-[62%] z-[5] bg-gradient-to-t from-alpine-obsidian via-alpine-obsidian/85 md:via-alpine-obsidian/80 to-transparent"
       />
 
       {/* Subtle 35mm film texture */}
@@ -242,7 +242,7 @@ const MountainHero3D = () => {
       {/* Foreground 3D-Offset Editorial Lockup */}
       <motion.div
         style={{ opacity: textOpacity, x: textShiftX, y: textShiftY }}
-        className="relative z-10 max-w-[1380px] w-full mx-auto px-6 md:px-10 pb-9 md:pb-16 pt-44 md:pt-48 will-change-transform"
+        className="relative z-10 max-w-[1380px] w-full mx-auto px-6 md:px-10 pb-9 md:pb-16 pt-40 md:pt-48 will-change-transform"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-end">
           <motion.div
@@ -252,18 +252,16 @@ const MountainHero3D = () => {
             className="lg:col-span-7 space-y-3 md:space-y-4"
           >
             <div className="inline-flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-alpine-gold shrink-0" />
+              <span aria-hidden="true" className="w-2 h-2 rounded-full bg-alpine-gold shrink-0" />
               <p className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.15em] sm:tracking-[0.22em] text-alpine-goldLight">
-                Oscar Leal · Dallas, TX · Capital One (B2B)
+                Dallas, TX · Email, Customer Data &amp; Web Integrations
               </p>
             </div>
 
-            <h1 className="text-[34px] sm:text-6xl lg:text-[72px] font-bold tracking-[-0.03em] leading-[0.98] text-alpine-cream">
-              Front-End{' '}
-              <span className="font-serif italic font-normal text-alpine-goldLight">
-                &amp;
-              </span>{' '}
-              Growth Engineer
+            <h1 className="text-[30px] sm:text-5xl lg:text-[58px] font-bold tracking-[-0.03em] leading-[1.04] text-alpine-cream">
+              Oscar Leal{' '}
+              <span className="font-normal text-alpine-goldLight">|</span>{' '}
+              Marketing Technology Developer
             </h1>
           </motion.div>
 
@@ -277,26 +275,26 @@ const MountainHero3D = () => {
             }}
             className="lg:col-span-5 lg:pl-6 space-y-4 md:space-y-6"
           >
-            <p className="text-sm sm:text-base text-alpine-cream/85 leading-relaxed max-w-md">
-              Building scalable B2B &amp; B2C digital campaigns, lifecycle
-              systems, and conversion-focused web experiences that bridge
-              front-end engineering with measurable growth.
+            <p className="text-sm sm:text-base text-alpine-cream/90 leading-relaxed max-w-md">
+              I connect email, customer data and web tools so marketing teams
+              can launch faster and reach the right customers.
             </p>
 
             <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5">
               <a
                 href="#work"
-                className="inline-flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-full bg-alpine-cream text-alpine-obsidian text-[13px] sm:text-sm font-semibold hover:bg-alpine-gold transition-colors duration-300"
+                className="inline-flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-full bg-alpine-cream text-alpine-obsidian text-[13px] sm:text-sm font-semibold hover:bg-alpine-gold transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alpine-gold focus-visible:ring-offset-2 focus-visible:ring-offset-alpine-obsidian"
               >
-                <span>Explore Work</span>
-                <IoArrowDown className="text-sm sm:text-base" />
+                <span>View case studies</span>
+                <IoArrowDown aria-hidden="true" className="text-sm sm:text-base" />
               </a>
               <a
-                href="#story"
-                className="inline-flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-full border border-white/25 bg-alpine-obsidian/35 backdrop-blur-md text-alpine-cream text-[13px] sm:text-sm font-medium hover:border-alpine-gold hover:text-alpine-gold transition-colors duration-300"
+                href="/OscarLealResume2026V2.pdf"
+                download="OscarLealResume2026V2.pdf"
+                className="inline-flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-full border border-white/30 bg-alpine-obsidian/55 backdrop-blur-md text-alpine-cream text-[13px] sm:text-sm font-medium hover:border-alpine-gold hover:text-alpine-gold transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alpine-gold focus-visible:ring-offset-2 focus-visible:ring-offset-alpine-obsidian"
               >
-                <span>My story</span>
-                <IoArrowForward className="text-sm" />
+                <span>Download resume</span>
+                <IoArrowUpOutline aria-hidden="true" className="rotate-45 text-sm" />
               </a>
             </div>
           </motion.div>

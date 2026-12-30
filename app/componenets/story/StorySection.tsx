@@ -11,64 +11,160 @@ interface StorySectionProps {
   standalone?: boolean;
 }
 
-const DISCIPLINES = [
-  {
-    num: '01',
-    title: 'Front-End & Web Engineering',
-    description:
-      'Conversion-focused, performance-optimized web applications built in Next.js, React, TypeScript, and Tailwind CSS, translating client business goals into fast, responsive products.',
-  },
-  {
-    num: '02',
-    title: 'Digital Operations & Email Architecture',
-    description:
-      'Tokenized Figma design systems and responsive HTML/CSS campaigns built, QA’d, and deployed across email and mobile channels in Cordial, Klaviyo, and Oracle Responsys.',
-  },
-  {
-    num: '03',
-    title: 'B2B & B2C Lifecycle Systems',
-    description:
-      'Scalable customer experiences across B2B financial services and B2C retail, pairing multi-channel triggers, A/B experimentation, geo-targeting, and API suppression.',
-  },
-  {
-    num: '04',
-    title: 'Tooling & Cross-Team Delivery',
-    description:
-      'Internal engineering accelerators and tight alignment across marketing, creative, product, and technical teams, from Manifest V3 CMS tooling to automated lead workflows.',
-  },
-];
+interface CareerRole {
+  context: string;
+  // Dates stay hidden on the live page when empty; supply verified dates to display them.
+  dates: string;
+  role: string;
+  company: string;
+  logo?: string;
+  logoAlt?: string;
+  monogram?: string;
+  current: boolean;
+  bullets: string[];
+}
 
-const CAREER_ROLES = [
+const CAREER_ROLES: CareerRole[] = [
   {
-    period: 'Current Role · B2B Financial Services',
+    context: 'Current Role · B2B Financial Services',
+    // TODO: Add Capital One start date (e.g. "Month YYYY – Present").
+    dates: '',
+    // TODO: Confirm exact official Capital One job title.
     role: 'Digital Operations, Front End & Email',
     company: 'Capital One · Auto Finance',
     logo: '/Capital_One_logo.png',
-    logoAlt: 'Capital One',
+    logoAlt: 'Capital One logo',
     current: true,
-    summary:
-      'Supporting Capital One’s Financial Services Auto business by coding, QAing, and deploying scalable digital campaigns and customer experiences across email and mobile channels.',
+    bullets: [
+      'Code, QA, and deploy email and mobile digital campaigns supporting Capital One’s B2B Financial Services Auto business.',
+      'Work within digital operations workflows to keep scheduled and recurring customer communications accurate and ready for launch.',
+    ],
   },
   {
-    period: 'Previously · B2C Retail',
-    role: 'Growth & Email Engineer',
+    context: 'Previously · B2C Retail',
+    // TODO: Add Abercrombie & Fitch start and end dates (2026 resume lists "Nov 2023 – Present"; update with actual end date).
+    dates: '',
+    // TODO: Confirm exact official A&F job title ("Marketing Email Developer" on 2026 resume vs. "Email Developer" on 2025 resume).
+    role: 'Marketing Email Developer',
     company: 'Abercrombie & Fitch Co.',
     logo: '/AF.png',
-    logoAlt: 'Abercrombie & Fitch',
+    logoAlt: 'Abercrombie & Fitch logo',
     current: false,
-    summary:
-      'Engineered responsive HTML/Smarty email architecture reaching 1M+ subscribers across 4 global regions, leading customer journey personalization and the Oracle Responsys to Cordial migration.',
+    bullets: [
+      'Played a key role in migrating promotional and lifecycle campaigns from Oracle Responsys to Cordial for 1M+ global subscribers across USCAN, EUUK, Germany, and Mexico.',
+      'Partnered with Cordial platform engineers, analytics, martech, and in-house designers to test API endpoints, dynamic promo logic, and real-time purchase suppression in sandboxes ahead of multi-brand launches.',
+      'Advised design partners on email layout constraints in Figma and Photoshop, QA’d templates across 20+ clients in Email on Acid, and troubleshot live issues to unblock sends.',
+      'Built an internal Manifest V3 Chrome extension (Dev Team Quick Grabs) with pre-validated CMS snippets and localized CTAs that was adopted team-wide and helped onboard new developers.',
+    ],
   },
   {
-    period: 'Career Start · B2B Enterprise',
+    context: 'Direct Client Implementations',
+    // TODO: Confirm Os World freelance date range is still accurate (sourced from OscarLealResume2026V2.pdf).
+    dates: 'Sep 2023 – Present',
+    role: 'Freelance Developer',
+    company: 'Os World · Independent Client Work',
+    monogram: 'OW',
+    current: true,
+    bullets: [
+      'Meet directly with clients—including Sí Se Puede (SISE), Pintech Collective, Dallas Tifo Market, and Vida Bebidas—to gather requirements, run weekly check-ins, and align on launch scope.',
+      'Connect Next.js, React, and TypeScript sites with Klaviyo, Shopify Admin GraphQL, PostHog, Stripe, Google Calendar (Apps Script), Prisma/MongoDB, NodeMailer, and AWS S3.',
+      'Document components, copy rationale, and data flow in Storybook and tokenized Figma email systems so clients can maintain campaigns after launch.',
+    ],
+  },
+  {
+    context: 'Internship · B2B Enterprise',
+    // TODO: Confirm Oracle internship dates and exact title ("Marketing Specialist Intern" on 2026 resume vs. "Global Alliance Partner Marketing Intern").
+    dates: 'Jun – Aug 2022',
     role: 'Global Alliance Partner Marketing Intern',
     company: 'Oracle Corporation · Deloitte Alliance',
     logo: '/oracle-logo.svg',
-    logoAlt: 'Oracle Corporation',
+    logoAlt: 'Oracle Corporation logo',
     current: false,
-    summary:
-      'Owned internal microsite and Deloitte partner updates on Oracle.com, produced partner promotions and Redwood FY23 deck design, tracked references in Wrike, and coordinated Oracle CloudWorld partner ops.',
+    bullets: [
+      'Updated internal microsites and Deloitte partner pages on Oracle.com using HTML, CSS, and JavaScript.',
+      'Worked with event executives and account managers to document and coordinate partner accommodations for Oracle CloudWorld.',
+      'Tracked partner promotions and references in Wrike, applied Oracle Redwood design to Deloitte’s FY23 deck, and assisted with internal reporting.',
+    ],
   },
+];
+
+// Grouped skills strictly derived from platforms and technologies already verified in this repo.
+// TODO: Confirm whether Salesforce Marketing Cloud (SFMC) should remain listed and whether Mailchimp (from legacy LogoCarousel.tsx) should be added.
+const SKILL_GROUPS = [
+  {
+    num: '01',
+    title: 'Marketing platforms',
+    items: [
+      'Cordial',
+      'Oracle Responsys',
+      'Klaviyo',
+      'Salesforce Marketing Cloud (SFMC)',
+    ],
+  },
+  {
+    num: '02',
+    title: 'Integrations and data',
+    items: [
+      'REST APIs',
+      'Shopify Admin GraphQL',
+      'Klaviyo API',
+      'Google Apps Script',
+      'Audience Segmentation',
+      'API Purchase Suppression',
+      'Node.js',
+      'Prisma',
+      'MySQL & MongoDB',
+      'AWS S3 & RDS',
+      'Stripe',
+      'NodeMailer',
+    ],
+  },
+  {
+    num: '03',
+    title: 'Front end and email',
+    items: [
+      'HTML5 & CSS3',
+      'Responsive HTML Email',
+      'Smarty (PHP)',
+      'JavaScript & TypeScript',
+      'React & Next.js',
+      'Tailwind CSS',
+      'Email on Acid (Cross-Client QA)',
+      'Chrome Extensions (Manifest V3)',
+      'k6 Load Testing',
+      'Git & CI/CD',
+    ],
+  },
+  {
+    num: '04',
+    title: 'Design and analytics',
+    items: [
+      'Figma & Email Design Systems',
+      'Adobe Photoshop',
+      'Storybook',
+      'PostHog (Events, Funnels & Cohorts)',
+      'Google Analytics 4 (GA4)',
+      'A/B Testing & Experimentation',
+      'Jira & Wrike',
+    ],
+  },
+];
+
+const EMPLOYER_WORK_BRANDS = [
+  { name: 'Capital One', relationship: 'Employer' },
+  { name: 'Abercrombie & Fitch', relationship: 'Employer' },
+  { name: 'Hollister Co.', relationship: 'A&F Sister Brand' },
+  { name: 'A&F × NFL', relationship: 'Campaign' },
+  { name: 'Hollister × NCAA', relationship: 'Campaign' },
+  { name: 'Oracle', relationship: 'Employer (Intern)' },
+  { name: 'Deloitte × Oracle Alliance', relationship: 'Partner Program' },
+];
+
+const DIRECT_CLIENTS = [
+  'Sí Se Puede (SISE)',
+  'Dallas Tifo Market',
+  'Pintech Collective',
+  'Vida Bebidas',
 ];
 
 const PRINCIPLES = [
@@ -76,34 +172,20 @@ const PRINCIPLES = [
     num: '01',
     title: 'Build around real audiences',
     description:
-      'Whether a B2B auto finance partner opening a mobile update or a retail shopper catching a product drop on their commute, strong engineering meets people where they actually are.',
+      'Whether a B2B auto finance partner opens an update on mobile or a runner scans a 5K finish-line QR code, the tools behind a campaign should work cleanly for the person receiving it.',
   },
   {
     num: '02',
-    title: 'Bridge execution and business impact',
+    title: 'Keep marketing and engineering aligned',
     description:
-      'Marketing loses intent in translation, and engineering can lose sight of the customer. Working across digital operations, creative, and production code keeps every launch accurate and scalable.',
+      'Campaigns stall when requirements get lost between marketing, design, and production code. Working directly with stakeholders and platform engineers keeps launches accurate and on schedule.',
   },
   {
     num: '03',
     title: 'Always climbing',
     description:
-      'From hiking the Tetons and Mount Rainier to pushing campaign reliability and modern web craft further every sprint, quality comes from raising yesterday’s standard.',
+      'From hiking the Tetons and Mount Rainier to documenting reusable components and QA steps, I look for practical ways to make each launch smoother than the last.',
   },
-];
-
-const BRANDS = [
-  'Capital One',
-  'Abercrombie & Fitch',
-  'Oracle',
-  'Deloitte × Oracle Alliance',
-  'Hollister Co.',
-  'Sí Se Puede (SISE)',
-  'NFL Collaborations',
-  'NCAA Partnerships',
-  'Dallas Tifo Market',
-  'Pintech Collective',
-  'Vida Bebidas',
 ];
 
 const StorySection: React.FC<StorySectionProps> = ({ standalone = false }) => {
@@ -114,10 +196,13 @@ const StorySection: React.FC<StorySectionProps> = ({ standalone = false }) => {
         standalone ? 'pt-28 pb-24' : 'py-24 md:py-32'
       }`}
     >
-      <div className="pointer-events-none absolute inset-0 alpine-grain opacity-[0.05]" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 alpine-grain opacity-[0.05]"
+      />
 
       <div className="relative max-w-[1380px] mx-auto px-6 md:px-10 space-y-24 md:space-y-28">
-        {/* Split-Screen Living Particle Portrait + Philosophy Headline */}
+        {/* Split-Screen Living Particle Portrait + Plain First-Person Bio */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -137,11 +222,11 @@ const StorySection: React.FC<StorySectionProps> = ({ standalone = false }) => {
             className="lg:col-span-7 space-y-8"
           >
             <div className="space-y-4">
-              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-alpine-terracotta">
-                The Story
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-martech-700">
+                About Me
               </p>
-              <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-alpine-terracotta leading-[1.02]">
-                Where engineering meets customer experience.
+              <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-martech-700 leading-[1.02]">
+                Connecting marketing platforms, customer data, and the web.
               </h2>
             </div>
 
@@ -149,10 +234,9 @@ const StorySection: React.FC<StorySectionProps> = ({ standalone = false }) => {
               <p>
                 I&apos;m Oscar Leal, a{' '}
                 <strong className="font-semibold text-alpine-ink">
-                  Front-End &amp; Growth-Focused Developer
+                  Marketing Technology Developer
                 </strong>{' '}
-                working at the intersection of engineering, digital marketing,
-                and customer experience. I currently work in{' '}
+                based in Dallas, TX. I currently work in{' '}
                 <strong className="font-semibold text-alpine-ink">
                   Digital Operations at Capital One
                 </strong>
@@ -160,210 +244,267 @@ const StorySection: React.FC<StorySectionProps> = ({ standalone = false }) => {
                 <strong className="font-semibold text-alpine-ink">
                   B2B Financial Services Auto
                 </strong>{' '}
-                business by coding, QAing, and deploying scalable digital
-                campaigns and customer experiences across email and mobile
-                channels.
+                business by coding, QAing, and deploying email and mobile
+                campaigns.
               </p>
               <p>
-                My background spans both{' '}
+                Before Capital One, I worked as a{' '}
                 <strong className="font-semibold text-alpine-ink">
-                  B2C retail
-                </strong>{' '}
-                and{' '}
-                <strong className="font-semibold text-alpine-ink">
-                  B2B enterprise &amp; financial services
+                  Marketing Email Developer at Abercrombie &amp; Fitch
                 </strong>
-                . I started my career on{' '}
+                , where I helped migrate global email and lifecycle workflows
+                from Oracle Responsys to Cordial for 1M+ subscribers across four
+                regions. I started my career on{' '}
                 <strong className="font-semibold text-alpine-ink">
                   Oracle&apos;s Global Alliance Partner Marketing
                 </strong>{' '}
                 team supporting the Deloitte partnership and{' '}
-                <span className="font-mono text-[15px] text-alpine-ink/90">
+                <span className="font-mono text-[15px] text-alpine-ink">
                   Oracle.com
                 </span>{' '}
-                microsites, then engineered 1M+ subscriber lifecycle systems at{' '}
-                <strong className="font-semibold text-alpine-ink">
-                  Abercrombie &amp; Fitch
-                </strong>
-                .
+                microsites.
               </p>
               <p>
-                Alongside my corporate role, I partner directly with freelance
-                clients to ship conversion-focused, performance-optimized web
-                experiences in{' '}
-                <strong className="font-semibold text-alpine-ink">
-                  Next.js, React, TypeScript, and Tailwind CSS
-                </strong>
-                , turning business goals into fast, responsive products that
-                drive lead generation, engagement, and measurable growth.
+                Alongside my corporate work, I work directly with freelance
+                clients to gather requirements, build Next.js sites, and connect
+                tools like Klaviyo, Shopify, PostHog, and Stripe so small teams
+                can run automated customer outreach without manual workarounds.
               </p>
             </div>
           </motion.div>
         </div>
 
-        {/* Career Trajectory: 3 Fortune 500 Roles (B2B + B2C) */}
+        {/* Experience Section with Date Fields & Rewritten Bullets */}
         <div className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-alpine-terracotta">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-martech-700">
                 Experience
               </p>
               <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-alpine-ink mt-1">
-                From enterprise alliances to B2B digital operations.
+                Experience at Capital One, Abercrombie &amp; Fitch and Oracle.
               </h3>
             </div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-alpine-muted">
-              B2B Financial Services · B2C Retail · Enterprise Tech
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-alpine-ink/70">
+              B2B Financial Services · B2C Retail · Direct Clients · Enterprise Tech
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {CAREER_ROLES.map((item) => (
-              <div
+              <article
                 key={item.company}
-                className={`p-6 rounded-sm border flex flex-col justify-between gap-5 transition-colors ${
+                className={`p-6 sm:p-7 rounded-sm border flex flex-col justify-between gap-5 transition-colors ${
                   item.current
-                    ? 'bg-white/85 border-alpine-terracotta/30 shadow-sm'
-                    : 'bg-white/55 border-alpine-ink/10 hover:border-alpine-ink/25'
+                    ? 'bg-white/90 border-martech-700/30 shadow-sm'
+                    : 'bg-white/65 border-alpine-ink/12 hover:border-alpine-ink/25'
                 }`}
               >
-                <div className="space-y-4">
-                  <div className="flex items-center gap-4">
-                    <div className="relative w-12 h-12 shrink-0 flex items-center justify-center rounded bg-alpine-cream border border-alpine-ink/10 p-1.5">
-                      <Image
-                        src={item.logo}
-                        alt={item.logoAlt}
-                        width={44}
-                        height={44}
-                        unoptimized={item.logo.endsWith('.svg')}
-                        className="object-contain max-h-9 w-auto rounded-[3px]"
-                      />
+                <div className="space-y-5">
+                  <div className="flex items-start gap-4">
+                    <div className="relative w-12 h-12 shrink-0 flex items-center justify-center rounded bg-alpine-cream border border-alpine-ink/12 p-1.5">
+                      {item.logo ? (
+                        <Image
+                          src={item.logo}
+                          alt={item.logoAlt ?? `${item.company} logo`}
+                          width={44}
+                          height={44}
+                          unoptimized={item.logo.endsWith('.svg')}
+                          className="object-contain max-h-9 w-auto rounded-[3px]"
+                        />
+                      ) : (
+                        <span
+                          aria-hidden="true"
+                          className="font-mono text-xs font-semibold tracking-wider text-alpine-ink"
+                        >
+                          {item.monogram}
+                        </span>
+                      )}
                     </div>
-                    <div className="min-w-0">
-                      <p
-                        className={`font-mono text-[10px] uppercase tracking-[0.15em] ${
-                          item.current
-                            ? 'text-alpine-terracotta font-medium'
-                            : 'text-alpine-muted'
-                        }`}
-                      >
-                        {item.period}
-                      </p>
-                      <p className="text-sm font-semibold text-alpine-ink leading-snug mt-0.5">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                        <p
+                          className={`font-mono text-[10px] uppercase tracking-[0.15em] ${
+                            item.current
+                              ? 'text-martech-700 font-semibold'
+                              : 'text-alpine-ink/70'
+                          }`}
+                        >
+                          {item.context}
+                        </p>
+                        {item.dates && (
+                          <span className="font-mono text-[11px] font-medium text-alpine-ink/75">
+                            {item.dates}
+                          </span>
+                        )}
+                      </div>
+                      <h4 className="text-base font-semibold text-alpine-ink leading-snug mt-1">
                         {item.role}
-                      </p>
-                      <p className="text-xs text-alpine-muted mt-0.5">
+                      </h4>
+                      <p className="text-xs font-medium text-alpine-ink/70 mt-0.5">
                         {item.company}
                       </p>
                     </div>
                   </div>
-                  <p className="text-sm text-alpine-ink/75 leading-relaxed">
-                    {item.summary}
-                  </p>
+
+                  <ul className="space-y-2.5 pt-1 border-t border-alpine-ink/10">
+                    {item.bullets.map((bullet) => (
+                      <li
+                        key={bullet}
+                        className="flex items-start gap-2.5 text-sm text-alpine-ink/85 leading-relaxed"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="mt-2 w-1.5 h-1.5 rounded-full bg-martech-700 shrink-0"
+                        />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        {/* Credibility Band (replaces "3 Fortune 500") */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 py-12 border-y border-alpine-ink/15">
+          <div>
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-alpine-ink/70 mb-3">
+              Scale
+            </p>
+            <p className="text-4xl sm:text-5xl font-bold tracking-tight text-alpine-ink">
+              1M+
+            </p>
+            <p className="mt-2 text-sm text-alpine-ink/80 max-w-xs leading-relaxed">
+              Subscribers reached across global retail sends and high-volume
+              email and mobile channels.
+            </p>
+          </div>
+          <div>
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-alpine-ink/70 mb-3">
+              Range
+            </p>
+            <p className="text-4xl sm:text-5xl font-bold tracking-tight text-alpine-ink">
+              B2B + B2C
+            </p>
+            <p className="mt-2 text-sm text-alpine-ink/80 max-w-xs leading-relaxed">
+              Spanning commercial auto finance, enterprise partner marketing,
+              global retail messaging, and direct client web launches.
+            </p>
+          </div>
+          <div>
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-alpine-ink/70 mb-3">
+              Track Record
+            </p>
+            <p className="text-xl sm:text-2xl font-bold tracking-tight text-alpine-ink leading-snug">
+              Experience at Capital One, Abercrombie &amp; Fitch and Oracle
+            </p>
+            <p className="mt-2 text-sm text-alpine-ink/80 max-w-xs leading-relaxed">
+              Hands-on delivery across enterprise marketing operations and
+              independent client implementations.
+            </p>
+          </div>
+        </div>
+
+        {/* Skills Grouped into 4 Clear Categories */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div className="lg:col-span-4 space-y-3">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-martech-700">
+              Skills
+            </p>
+            <h3 className="text-3xl sm:text-4xl font-semibold tracking-tight text-alpine-ink leading-tight">
+              Tools I use to connect web, data, and messaging.
+            </h3>
+            <p className="text-sm text-alpine-ink/80 leading-relaxed max-w-sm">
+              Grouped across the platforms, APIs, front-end code, and analytics
+              I work with in production.
+            </p>
+          </div>
+
+          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {SKILL_GROUPS.map((group) => (
+              <div
+                key={group.title}
+                className="p-6 sm:p-7 rounded-sm bg-white/75 border border-alpine-ink/12 space-y-4 hover:border-martech-700/40 transition-colors"
+              >
+                <div className="space-y-1">
+                  <span className="font-mono text-xs font-medium text-martech-700">
+                    {group.num}
+                  </span>
+                  <h4 className="text-xl font-semibold tracking-tight text-alpine-ink">
+                    {group.title}
+                  </h4>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {group.items.map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-3 py-1 rounded-full border border-alpine-ink/15 bg-alpine-cream/80 font-mono text-xs text-alpine-ink"
+                    >
+                      {skill}
+                    </span>
+                  ))}
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Numbers Band */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 py-12 border-y border-alpine-ink/15">
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-alpine-muted mb-3">
-              Scale
+        {/* Brands & Clients Clearly Separated by Relationship */}
+        <div className="space-y-8">
+          <div className="space-y-2">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-martech-700">
+              Employers, Campaigns &amp; Clients
             </p>
-            <p className="text-4xl sm:text-5xl font-bold tracking-tight text-alpine-ink">
-              1M+
-            </p>
-            <p className="mt-2 text-sm text-alpine-ink/70 max-w-xs">
-              Subscribers reached across global retail sends and high-volume
-              enterprise email &amp; mobile channels.
-            </p>
-          </div>
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-alpine-muted mb-3">
-              Range
-            </p>
-            <p className="text-4xl sm:text-5xl font-bold tracking-tight text-alpine-ink">
-              B2B + B2C
-            </p>
-            <p className="mt-2 text-sm text-alpine-ink/70 max-w-xs">
-              Spanning commercial financial services, enterprise partner
-              alliances, global retail, and client web platforms.
-            </p>
-          </div>
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-alpine-muted mb-3">
-              Enterprise
-            </p>
-            <p className="text-4xl sm:text-5xl font-bold tracking-tight text-alpine-ink">
-              3 Fortune 500
-            </p>
-            <p className="mt-2 text-sm text-alpine-ink/70 max-w-xs">
-              Capital One, Abercrombie &amp; Fitch, and Oracle, bridging
-              technical execution with measurable business impact.
-            </p>
-          </div>
-        </div>
-
-        {/* What I Do (01 - 04) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-4 space-y-3">
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-alpine-terracotta">
-              What I Do
-            </p>
-            <h3 className="text-3xl sm:text-4xl font-semibold tracking-tight text-alpine-ink leading-tight">
-              One engineer across the full growth surface.
+            <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-alpine-ink">
+              Where I&apos;ve shipped work
             </h3>
-            <p className="text-sm text-alpine-ink/70 leading-relaxed max-w-sm">
-              From the storefront that captures attention, to the email and push
-              architecture that drives retention, to the tools that accelerate
-              the team.
-            </p>
           </div>
 
-          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-8">
-            {DISCIPLINES.map((item) => (
-              <div
-                key={item.num}
-                className="p-7 rounded-sm bg-white/65 border border-alpine-ink/10 space-y-3 hover:border-alpine-terracotta/40 transition-colors"
-              >
-                <span className="font-mono text-xs text-alpine-terracotta">
-                  {item.num}
-                </span>
-                <h4 className="text-xl font-semibold tracking-tight text-alpine-ink">
-                  {item.title}
-                </h4>
-                <p className="text-sm text-alpine-ink/75 leading-relaxed">
-                  {item.description}
-                </p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div className="lg:col-span-7 space-y-3">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-alpine-ink/75">
+                Employers &amp; Employer Brand / Campaign Work
+              </p>
+              <div className="flex flex-wrap gap-2.5">
+                {EMPLOYER_WORK_BRANDS.map((entry) => (
+                  <span
+                    key={entry.name}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-alpine-ink/15 bg-white/70 text-sm font-medium text-alpine-ink"
+                  >
+                    <span>{entry.name}</span>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-martech-700">
+                      {entry.relationship}
+                    </span>
+                  </span>
+                ))}
               </div>
-            ))}
+            </div>
+
+            <div className="lg:col-span-5 space-y-3">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-alpine-ink/75">
+                Direct Clients
+              </p>
+              <div className="flex flex-wrap gap-2.5">
+                {DIRECT_CLIENTS.map((client) => (
+                  <span
+                    key={client}
+                    className="px-4 py-2 rounded-full border border-martech-700/25 bg-white/85 text-sm font-medium text-alpine-ink"
+                  >
+                    {client}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Brands & Clients */}
-        <div className="space-y-6">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-alpine-muted">
-            Brands, Partnerships &amp; Clients
-          </p>
-          <div className="flex flex-wrap gap-2.5">
-            {BRANDS.map((brand) => (
-              <span
-                key={brand}
-                className="px-4 py-2 rounded-full border border-alpine-ink/15 bg-white/55 text-sm font-medium text-alpine-ink/85"
-              >
-                {brand}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* What Matters to Me (01 - 03) */}
+        {/* Principles (01 - 03) */}
         <div className="space-y-10">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-alpine-terracotta">
-              What Matters to Me
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-martech-700">
+              How I Work
             </p>
             <h3 className="text-3xl sm:text-4xl font-semibold tracking-tight text-alpine-ink mt-1">
               Principles behind the work
@@ -376,13 +517,13 @@ const StorySection: React.FC<StorySectionProps> = ({ standalone = false }) => {
                 key={principle.num}
                 className="pt-6 border-t border-alpine-ink/20 space-y-3"
               >
-                <span className="font-mono text-xs text-alpine-terracotta">
+                <span className="font-mono text-xs font-medium text-martech-700">
                   {principle.num}
                 </span>
                 <h4 className="text-xl font-semibold tracking-tight text-alpine-ink">
                   {principle.title}
                 </h4>
-                <p className="text-sm text-alpine-ink/75 leading-relaxed">
+                <p className="text-sm text-alpine-ink/80 leading-relaxed">
                   {principle.description}
                 </p>
               </div>
@@ -393,10 +534,10 @@ const StorySection: React.FC<StorySectionProps> = ({ standalone = false }) => {
             <div className="pt-2">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-alpine-terracotta hover:text-alpine-ink transition-colors"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-martech-700 hover:text-alpine-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-martech-700 rounded-sm"
               >
-                <span>Want to collaborate or discuss a role? Let&apos;s talk</span>
-                <IoArrowForward />
+                <span>Want to talk about a role or implementation? Let&apos;s connect</span>
+                <IoArrowForward aria-hidden="true" />
               </Link>
             </div>
           )}

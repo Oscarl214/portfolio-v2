@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -39,6 +39,7 @@ const WorkShowcase: React.FC<WorkShowcaseProps> = ({ standalone = false }) => {
   const [viewMode, setViewMode] = useState<'carousel' | 'grid'>('carousel');
   const [activeIndex, setActiveIndex] = useState(0);
   const [drawerItem, setDrawerItem] = useState<WorkItem | null>(null);
+  const closeDrawerRef = useRef<HTMLButtonElement>(null);
 
   const filteredWork =
     category === 'all'
@@ -69,18 +70,21 @@ const WorkShowcase: React.FC<WorkShowcaseProps> = ({ standalone = false }) => {
     );
   }, [filteredWork.length]);
 
-  useEffect(() => {
-    if (viewMode !== 'carousel' || drawerItem) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowRight') goNext();
-      if (e.key === 'ArrowLeft') goPrev();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [viewMode, drawerItem, goNext, goPrev]);
+  const handleCarouselKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (viewMode !== 'carousel' || drawerItem || filteredWork.length <= 1) return;
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      goNext();
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      goPrev();
+    }
+  };
 
   useEffect(() => {
     if (!drawerItem) return;
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    closeDrawerRef.current?.focus();
     const onEsc = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setDrawerItem(null);
     };
@@ -89,27 +93,29 @@ const WorkShowcase: React.FC<WorkShowcaseProps> = ({ standalone = false }) => {
     return () => {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', onEsc);
+      previouslyFocused?.focus();
     };
   }, [drawerItem]);
 
   return (
     <section
       id="work"
+      aria-labelledby="work-showcase-heading"
       className={`relative overflow-hidden bg-alpine-obsidian ${
-        standalone ? 'min-h-screen pt-28 pb-24' : 'py-24 md:py-32'
+        standalone ? 'min-h-screen pt-28 pb-24' : 'py-24 md:py-32 border-t border-white/[0.08]'
       }`}
     >
-      {/* Blurred golden-hour mountain backdrop mirroring pivenilya.com/portfolio */}
+      {/* Blurred golden-hour mountain backdrop */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <Image
           src="/oscar-mountains.jpg"
           alt=""
           fill
           sizes="100vw"
-          className="object-cover object-center scale-110 blur-2xl opacity-50 saturate-[0.95]"
+          className="object-cover object-center scale-110 blur-2xl opacity-45 saturate-[0.95]"
           aria-hidden="true"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-alpine-obsidian via-alpine-obsidian/55 to-alpine-obsidian" />
+        <div className="absolute inset-0 bg-gradient-to-b from-alpine-obsidian via-alpine-obsidian/65 to-alpine-obsidian" />
         <div
           aria-hidden="true"
           className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[420px] rounded-full bg-alpine-gold/[0.12] blur-[130px]"
@@ -118,23 +124,33 @@ const WorkShowcase: React.FC<WorkShowcaseProps> = ({ standalone = false }) => {
       </div>
 
       <div className="relative z-10">
-        {/* Top editorial bar: Kicker + Filter Tabs + View Switcher */}
+        {/* Top bar: Kicker + Filter Tabs + View Switcher */}
         <div className="max-w-[1380px] mx-auto px-6 md:px-10 flex flex-col items-center text-center gap-6 mb-8 md:mb-10">
           <div className="space-y-2">
             <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-alpine-gold">
-              Selected Work · 2024 to 2026
+              Selected Work &amp; Case Studies · 2024 to 2026
             </p>
-            {standalone && (
-              <h1 className="text-3xl md:text-5xl font-semibold tracking-tight text-alpine-cream">
-                Web platforms, lifecycle systems &amp; tooling.
+            {standalone ? (
+              <h1
+                id="work-showcase-heading"
+                className="text-3xl md:text-5xl font-semibold tracking-tight text-alpine-cream"
+              >
+                Web builds, email systems &amp; internal tooling.
               </h1>
+            ) : (
+              <h2
+                id="work-showcase-heading"
+                className="text-2xl sm:text-3xl font-semibold tracking-tight text-alpine-cream"
+              >
+                Case studies, client builds &amp; lifecycle systems
+              </h2>
             )}
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
             <div
               role="tablist"
-              aria-label="Filter projects by discipline"
+              aria-label="Filter projects by category"
               className="flex flex-wrap items-center justify-center gap-1 sm:gap-2"
             >
               {WORK_CATEGORIES.map((tab) => {
@@ -142,13 +158,14 @@ const WorkShowcase: React.FC<WorkShowcaseProps> = ({ standalone = false }) => {
                 return (
                   <button
                     key={tab.id}
+                    type="button"
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => handleCategoryChange(tab.id)}
-                    className={`relative px-3.5 py-1.5 text-sm tracking-tight transition-colors duration-300 ${
+                    className={`relative px-3.5 py-1.5 text-sm tracking-tight transition-colors duration-300 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alpine-gold ${
                       isSelected
                         ? 'text-alpine-cream font-semibold'
-                        : 'text-alpine-cream/45 hover:text-alpine-cream/80'
+                        : 'text-alpine-cream/75 hover:text-alpine-cream'
                     }`}
                   >
                     {tab.label}
@@ -163,41 +180,53 @@ const WorkShowcase: React.FC<WorkShowcaseProps> = ({ standalone = false }) => {
               })}
             </div>
 
-            <span className="hidden sm:inline-block h-4 w-[1px] bg-white/15" />
+            <span aria-hidden="true" className="hidden sm:inline-block h-4 w-[1px] bg-white/20" />
 
-            {/* View mode switcher (3D Showcase vs Grid) */}
-            <div className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] p-1 backdrop-blur-md">
+            {/* View mode switcher (Carousel vs Grid) */}
+            <div
+              role="group"
+              aria-label="Project layout view"
+              className="flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] p-1 backdrop-blur-md"
+            >
               <button
                 type="button"
-                aria-label="3D curved showcase view"
+                aria-label="3D carousel view"
+                aria-pressed={viewMode === 'carousel'}
                 onClick={() => setViewMode('carousel')}
-                className={`p-1.5 rounded-full transition-colors ${
+                className={`p-1.5 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alpine-gold ${
                   viewMode === 'carousel'
                     ? 'bg-alpine-cream text-alpine-obsidian'
-                    : 'text-alpine-cream/60 hover:text-alpine-cream'
+                    : 'text-alpine-cream/80 hover:text-alpine-cream'
                 }`}
               >
-                <IoAlbumsOutline className="text-base" />
+                <IoAlbumsOutline aria-hidden="true" className="text-base" />
               </button>
               <button
                 type="button"
                 aria-label="Grid view"
+                aria-pressed={viewMode === 'grid'}
                 onClick={() => setViewMode('grid')}
-                className={`p-1.5 rounded-full transition-colors ${
+                className={`p-1.5 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alpine-gold ${
                   viewMode === 'grid'
                     ? 'bg-alpine-cream text-alpine-obsidian'
-                    : 'text-alpine-cream/60 hover:text-alpine-cream'
+                    : 'text-alpine-cream/80 hover:text-alpine-cream'
                 }`}
               >
-                <IoGridOutline className="text-base" />
+                <IoGridOutline aria-hidden="true" className="text-base" />
               </button>
             </div>
           </div>
         </div>
 
-        {/* FULL-BLEED 3D CURVED WEBGL SHOWCASE VIEW */}
+        {/* CAROUSEL VIEW */}
         {viewMode === 'carousel' ? (
-          <div className="flex flex-col items-center">
+          <div
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Project showcase carousel"
+            onKeyDown={handleCarouselKeyDown}
+            className="flex flex-col items-center"
+          >
             <div className="w-full">
               <CurvedGallery3D
                 items={filteredWork}
@@ -207,56 +236,64 @@ const WorkShowcase: React.FC<WorkShowcaseProps> = ({ standalone = false }) => {
               />
             </div>
 
-            {/* Clean Controls + Counter */}
+            {/* Accessible Controls + Verified Counter (e.g. 01 / 09) */}
             {filteredWork.length > 1 && (
-              <div className="w-full max-w-xl mx-auto px-6 flex items-center justify-between mt-4">
+              <div className="w-full max-w-xl mx-auto px-6 flex items-center justify-between gap-3 mt-4">
                 <button
                   type="button"
                   onClick={goPrev}
                   aria-label="Previous project"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-white/10 bg-white/[0.03] text-xs font-mono uppercase tracking-[0.14em] text-alpine-cream/80 hover:border-alpine-gold hover:text-alpine-gold transition-colors"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-white/20 bg-white/[0.04] text-xs font-mono uppercase tracking-[0.14em] text-alpine-cream hover:border-alpine-gold hover:text-alpine-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alpine-gold"
                 >
-                  <IoArrowBack />
+                  <IoArrowBack aria-hidden="true" />
                   <span className="hidden sm:inline">Prev</span>
                 </button>
 
-                <div className="flex items-center gap-2.5">
-                  <span className="font-mono text-xs text-alpine-gold">
-                    {String(safeIndex + 1).padStart(2, '0')}
+                <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-3">
+                  <span
+                    aria-live="polite"
+                    className="font-mono text-xs text-alpine-cream"
+                  >
+                    <span className="text-alpine-gold font-medium">
+                      {String(safeIndex + 1).padStart(2, '0')}
+                    </span>
+                    <span className="text-alpine-mist mx-1">/</span>
+                    <span className="text-alpine-mist">
+                      {String(filteredWork.length).padStart(2, '0')}
+                    </span>
                   </span>
+
                   <div className="flex items-center gap-1.5">
                     {filteredWork.map((item, idx) => (
                       <button
                         key={item.id}
                         type="button"
-                        aria-label={`Select ${item.title}`}
+                        aria-label={`Show project ${idx + 1} of ${filteredWork.length}: ${item.title}`}
+                        aria-current={idx === safeIndex ? 'true' : undefined}
                         onClick={() => setActiveIndex(idx)}
-                        className={`h-1 rounded-full transition-all duration-300 ${
+                        className={`h-1.5 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alpine-gold ${
                           idx === safeIndex
                             ? 'w-7 bg-alpine-gold'
-                            : 'w-2 bg-white/20 hover:bg-white/45'
+                            : 'w-2 bg-white/30 hover:bg-white/60'
                         }`}
                       />
                     ))}
                   </div>
-                  <span className="font-mono text-xs text-alpine-mist">
-                    {String(filteredWork.length).padStart(2, '0')}
-                  </span>
                 </div>
 
                 <button
                   type="button"
                   onClick={goNext}
                   aria-label="Next project"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-white/10 bg-white/[0.03] text-xs font-mono uppercase tracking-[0.14em] text-alpine-cream/80 hover:border-alpine-gold hover:text-alpine-gold transition-colors"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-white/20 bg-white/[0.04] text-xs font-mono uppercase tracking-[0.14em] text-alpine-cream hover:border-alpine-gold hover:text-alpine-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alpine-gold"
                 >
                   <span className="hidden sm:inline">Next</span>
-                  <IoArrowForward />
+                  <IoArrowForward aria-hidden="true" />
                 </button>
               </div>
             )}
 
-            {/* Active Project Editorial Summary & Structured Metadata */}
+            {/* Active Project Summary & Structured Metadata */}
             <AnimatePresence mode="wait">
               <motion.div
                 key={`${activeWork.id}-meta`}
@@ -267,15 +304,15 @@ const WorkShowcase: React.FC<WorkShowcaseProps> = ({ standalone = false }) => {
                 className="w-full max-w-3xl mx-auto px-6 text-center mt-8 space-y-6"
               >
                 <div className="space-y-1.5">
-                  <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-alpine-cream">
+                  <h3 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-alpine-cream">
                     {activeWork.title}
-                  </h2>
-                  <p className="font-mono text-xs uppercase tracking-[0.18em] text-alpine-gold/90">
+                  </h3>
+                  <p className="font-mono text-xs uppercase tracking-[0.18em] text-alpine-goldLight">
                     {activeWork.subtitle} · {activeWork.year}
                   </p>
                 </div>
 
-                <p className="text-lg sm:text-xl text-alpine-cream/90 leading-relaxed font-normal max-w-2xl mx-auto">
+                <p className="text-lg sm:text-xl text-alpine-cream/95 leading-relaxed font-normal max-w-2xl mx-auto">
                   {activeWork.hook}
                 </p>
 
@@ -284,59 +321,59 @@ const WorkShowcase: React.FC<WorkShowcaseProps> = ({ standalone = false }) => {
                 </p>
 
                 {/* Metadata Strip */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-5 border-y border-white/10 text-left">
+                <dl className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-5 border-y border-white/10 text-left">
                   <div>
-                    <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-alpine-mist">
-                      Client
-                    </span>
-                    <span className="mt-1 block text-xs sm:text-sm font-medium text-alpine-cream">
+                    <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-alpine-mist">
+                      Client / Brand
+                    </dt>
+                    <dd className="mt-1 text-xs sm:text-sm font-medium text-alpine-cream">
                       {activeWork.client}
-                    </span>
+                    </dd>
                   </div>
                   <div>
-                    <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-alpine-mist">
+                    <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-alpine-mist">
                       Work
-                    </span>
-                    <span className="mt-1 block text-xs sm:text-sm font-medium text-alpine-cream">
+                    </dt>
+                    <dd className="mt-1 text-xs sm:text-sm font-medium text-alpine-cream">
                       {activeWork.work}
-                    </span>
+                    </dd>
                   </div>
                   <div>
-                    <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-alpine-mist">
+                    <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-alpine-mist">
                       Role
-                    </span>
-                    <span className="mt-1 block text-xs sm:text-sm font-medium text-alpine-cream">
+                    </dt>
+                    <dd className="mt-1 text-xs sm:text-sm font-medium text-alpine-cream">
                       {activeWork.role}
-                    </span>
+                    </dd>
                   </div>
                   <div>
-                    <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-alpine-mist">
+                    <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-alpine-mist">
                       Outcome
-                    </span>
-                    <span className="mt-1 block text-xs sm:text-sm font-medium text-alpine-goldLight">
+                    </dt>
+                    <dd className="mt-1 text-xs sm:text-sm font-medium text-alpine-goldLight">
                       {activeWork.impact}
-                    </span>
+                    </dd>
                   </div>
-                </div>
+                </dl>
 
                 {/* Action Row */}
                 <div className="flex flex-wrap items-center justify-center gap-3.5 pt-1">
                   <button
                     type="button"
                     onClick={() => setDrawerItem(activeWork)}
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-alpine-cream text-alpine-obsidian text-sm font-semibold hover:bg-alpine-gold transition-colors duration-300"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-alpine-cream text-alpine-obsidian text-sm font-semibold hover:bg-alpine-gold transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alpine-gold focus-visible:ring-offset-2 focus-visible:ring-offset-alpine-obsidian"
                   >
-                    <IoPlayCircleOutline className="text-lg" />
+                    <IoPlayCircleOutline aria-hidden="true" className="text-lg" />
                     <span>Project presentation</span>
                   </button>
 
                   {activeWork.caseStudyUrl && (
                     <Link
                       href={activeWork.caseStudyUrl}
-                      className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/20 text-alpine-cream text-sm font-medium hover:border-alpine-gold hover:text-alpine-gold transition-colors duration-300"
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/25 text-alpine-cream text-sm font-medium hover:border-alpine-gold hover:text-alpine-gold transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alpine-gold focus-visible:ring-offset-2 focus-visible:ring-offset-alpine-obsidian"
                     >
                       <span>Read full case study</span>
-                      <IoArrowForward />
+                      <IoArrowForward aria-hidden="true" />
                     </Link>
                   )}
 
@@ -345,10 +382,10 @@ const WorkShowcase: React.FC<WorkShowcaseProps> = ({ standalone = false }) => {
                       href={activeWork.liveUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full border border-white/20 text-alpine-cream text-sm font-medium hover:border-alpine-gold hover:text-alpine-gold transition-colors duration-300"
+                      className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full border border-white/25 text-alpine-cream text-sm font-medium hover:border-alpine-gold hover:text-alpine-gold transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alpine-gold focus-visible:ring-offset-2 focus-visible:ring-offset-alpine-obsidian"
                     >
                       <span>Visit live site</span>
-                      <IoArrowUpOutline className="rotate-45 text-sm" />
+                      <IoArrowUpOutline aria-hidden="true" className="rotate-45 text-sm" />
                     </a>
                   )}
                 </div>
@@ -356,7 +393,7 @@ const WorkShowcase: React.FC<WorkShowcaseProps> = ({ standalone = false }) => {
             </AnimatePresence>
           </div>
         ) : (
-          /* EDITORIAL GRID VIEW */
+          /* KEYBOARD-ACCESSIBLE EDITORIAL GRID VIEW */
           <div className="max-w-[1380px] mx-auto px-6 md:px-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
             {filteredWork.map((item) => (
               <motion.article
@@ -365,44 +402,56 @@ const WorkShowcase: React.FC<WorkShowcaseProps> = ({ standalone = false }) => {
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3 }}
-                onClick={() => setDrawerItem(item)}
-                className="group relative flex flex-col justify-between bg-alpine-pine/80 border border-white/10 hover:border-alpine-gold/50 transition-all duration-300 cursor-pointer overflow-hidden"
+                className="group relative flex flex-col justify-between bg-alpine-pine/85 border border-white/12 hover:border-alpine-gold/50 transition-all duration-300 overflow-hidden"
               >
-                <div>
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-alpine-obsidian">
-                    <Image
-                      src={item.image}
-                      alt={item.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                <button
+                  type="button"
+                  onClick={() => setDrawerItem(item)}
+                  aria-label={`Open project walkthrough for ${item.title}`}
+                  className="flex flex-col justify-between flex-1 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-alpine-gold"
+                >
+                  <div className="w-full">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-alpine-obsidian">
+                      <Image
+                        src={item.image}
+                        alt={item.imageAlt}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-gradient-to-t from-alpine-obsidian/70 via-transparent to-transparent"
+                      />
+                      <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-alpine-obsidian/85 backdrop-blur-md font-mono text-[10px] uppercase tracking-[0.16em] text-alpine-cream">
+                        {item.categoryLabel}
+                      </span>
+                      <span className="absolute top-3 right-3 font-mono text-[11px] text-alpine-goldLight bg-alpine-obsidian/85 px-2 py-0.5 rounded-full">
+                        {item.year}
+                      </span>
+                    </div>
+
+                    <div className="p-6 space-y-2.5">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-alpine-goldLight">
+                        {item.client}
+                      </p>
+                      <h3 className="text-xl font-semibold tracking-tight text-alpine-cream group-hover:text-alpine-goldLight transition-colors">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm text-alpine-mist leading-relaxed">
+                        {item.hook}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="w-full px-6 py-4 border-t border-white/[0.08] flex items-center justify-between text-xs font-mono uppercase tracking-[0.14em] text-alpine-cream/85 group-hover:text-alpine-gold transition-colors">
+                    <span>Open walkthrough</span>
+                    <IoArrowForward
+                      aria-hidden="true"
+                      className="transition-transform duration-300 group-hover:translate-x-1"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-alpine-obsidian/70 via-transparent to-transparent" />
-                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-alpine-obsidian/75 backdrop-blur-md font-mono text-[10px] uppercase tracking-[0.16em] text-alpine-cream">
-                      {item.categoryLabel}
-                    </span>
-                    <span className="absolute top-3 right-3 font-mono text-[11px] text-alpine-gold bg-alpine-obsidian/70 px-2 py-0.5 rounded-full">
-                      {item.year}
-                    </span>
                   </div>
-
-                  <div className="p-6 space-y-2.5">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-alpine-gold/85">
-                      {item.client}
-                    </p>
-                    <h3 className="text-xl font-semibold tracking-tight text-alpine-cream group-hover:text-alpine-goldLight transition-colors">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm text-alpine-mist leading-relaxed">
-                      {item.hook}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="px-6 py-4 border-t border-white/[0.07] flex items-center justify-between text-xs font-mono uppercase tracking-[0.14em] text-alpine-cream/70 group-hover:text-alpine-gold transition-colors">
-                  <span>Open walkthrough</span>
-                  <IoArrowForward className="transition-transform duration-300 group-hover:translate-x-1" />
-                </div>
+                </button>
               </motion.article>
             ))}
           </div>
@@ -413,6 +462,9 @@ const WorkShowcase: React.FC<WorkShowcaseProps> = ({ standalone = false }) => {
       <AnimatePresence>
         {drawerItem && (
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${drawerItem.title} project presentation`}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -441,10 +493,11 @@ const WorkShowcase: React.FC<WorkShowcaseProps> = ({ standalone = false }) => {
                     </p>
                   </div>
                   <button
+                    ref={closeDrawerRef}
                     type="button"
                     aria-label="Close presentation"
                     onClick={() => setDrawerItem(null)}
-                    className="p-2.5 rounded-full border border-white/15 text-alpine-cream/80 hover:border-alpine-gold hover:text-alpine-gold transition-colors"
+                    className="p-2.5 rounded-full border border-white/25 text-alpine-cream hover:border-alpine-gold hover:text-alpine-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alpine-gold"
                   >
                     <IoCloseOutline className="text-xl" />
                   </button>
@@ -453,7 +506,7 @@ const WorkShowcase: React.FC<WorkShowcaseProps> = ({ standalone = false }) => {
                 <div className="relative aspect-[16/10] w-full overflow-hidden border border-white/10 bg-alpine-obsidian">
                   <Image
                     src={drawerItem.image}
-                    alt={drawerItem.title}
+                    alt={drawerItem.imageAlt}
                     fill
                     sizes="(max-width: 768px) 100vw, 640px"
                     className="object-cover"
@@ -471,13 +524,13 @@ const WorkShowcase: React.FC<WorkShowcaseProps> = ({ standalone = false }) => {
 
                 <div className="space-y-4">
                   <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-alpine-gold">
-                    How I approached it
+                    How I built it
                   </p>
                   <ul className="space-y-3">
                     {drawerItem.walkthrough.map((point, idx) => (
                       <li
                         key={idx}
-                        className="flex items-start gap-3.5 text-sm text-alpine-cream/85 leading-relaxed"
+                        className="flex items-start gap-3.5 text-sm text-alpine-cream/90 leading-relaxed"
                       >
                         <span className="font-mono text-xs text-alpine-gold pt-0.5">
                           0{idx + 1}
@@ -502,7 +555,7 @@ const WorkShowcase: React.FC<WorkShowcaseProps> = ({ standalone = false }) => {
                           <div className="relative h-44 w-full overflow-hidden rounded-sm bg-black/40">
                             <Image
                               src={media.src}
-                              alt={media.caption}
+                              alt={media.alt ?? media.caption}
                               fill
                               unoptimized={media.src.endsWith('.gif')}
                               sizes="200px"
@@ -518,46 +571,46 @@ const WorkShowcase: React.FC<WorkShowcaseProps> = ({ standalone = false }) => {
                   </div>
                 )}
 
-                <div className="grid grid-cols-2 gap-4 py-5 border-y border-white/10">
+                <dl className="grid grid-cols-2 gap-4 py-5 border-y border-white/10">
                   <div>
-                    <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-alpine-mist">
-                      Client
-                    </span>
-                    <span className="mt-1 block text-sm text-alpine-cream">
+                    <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-alpine-mist">
+                      Client / Brand
+                    </dt>
+                    <dd className="mt-1 text-sm text-alpine-cream">
                       {drawerItem.client}
-                    </span>
+                    </dd>
                   </div>
                   <div>
-                    <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-alpine-mist">
+                    <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-alpine-mist">
                       Role
-                    </span>
-                    <span className="mt-1 block text-sm text-alpine-cream">
+                    </dt>
+                    <dd className="mt-1 text-sm text-alpine-cream">
                       {drawerItem.role}
-                    </span>
+                    </dd>
                   </div>
                   <div>
-                    <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-alpine-mist">
+                    <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-alpine-mist">
                       Work
-                    </span>
-                    <span className="mt-1 block text-sm text-alpine-cream">
+                    </dt>
+                    <dd className="mt-1 text-sm text-alpine-cream">
                       {drawerItem.work}
-                    </span>
+                    </dd>
                   </div>
                   <div>
-                    <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-alpine-mist">
+                    <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-alpine-mist">
                       Outcome
-                    </span>
-                    <span className="mt-1 block text-sm text-alpine-goldLight">
+                    </dt>
+                    <dd className="mt-1 text-sm text-alpine-goldLight">
                       {drawerItem.impact}
-                    </span>
+                    </dd>
                   </div>
-                </div>
+                </dl>
 
                 <div className="flex flex-wrap gap-2">
                   {drawerItem.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="px-3 py-1 rounded-full border border-white/10 bg-white/[0.04] font-mono text-[11px] text-alpine-cream/80"
+                      className="px-3 py-1 rounded-full border border-white/12 bg-white/[0.04] font-mono text-[11px] text-alpine-cream/85"
                     >
                       {tech}
                     </span>
@@ -570,10 +623,10 @@ const WorkShowcase: React.FC<WorkShowcaseProps> = ({ standalone = false }) => {
                   <Link
                     href={drawerItem.caseStudyUrl}
                     onClick={() => setDrawerItem(null)}
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-alpine-cream text-alpine-obsidian text-sm font-semibold hover:bg-alpine-gold transition-colors"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-alpine-cream text-alpine-obsidian text-sm font-semibold hover:bg-alpine-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alpine-gold"
                   >
                     <span>Open full case study</span>
-                    <IoArrowForward />
+                    <IoArrowForward aria-hidden="true" />
                   </Link>
                 )}
                 {drawerItem.liveUrl && (
@@ -583,12 +636,12 @@ const WorkShowcase: React.FC<WorkShowcaseProps> = ({ standalone = false }) => {
                     rel="noreferrer"
                     className={
                       drawerItem.caseStudyUrl
-                        ? 'inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/20 text-alpine-cream text-sm font-medium hover:border-alpine-gold hover:text-alpine-gold transition-colors'
-                        : 'inline-flex items-center gap-2 px-5 py-3 rounded-full bg-alpine-cream text-alpine-obsidian text-sm font-semibold hover:bg-alpine-gold transition-colors'
+                        ? 'inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/25 text-alpine-cream text-sm font-medium hover:border-alpine-gold hover:text-alpine-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alpine-gold'
+                        : 'inline-flex items-center gap-2 px-5 py-3 rounded-full bg-alpine-cream text-alpine-obsidian text-sm font-semibold hover:bg-alpine-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alpine-gold'
                     }
                   >
                     <span>Visit live site</span>
-                    <IoArrowUpOutline className="rotate-45" />
+                    <IoArrowUpOutline aria-hidden="true" className="rotate-45" />
                   </a>
                 )}
                 {drawerItem.githubUrl && (
@@ -596,10 +649,10 @@ const WorkShowcase: React.FC<WorkShowcaseProps> = ({ standalone = false }) => {
                     href={drawerItem.githubUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/20 text-alpine-cream text-sm font-medium hover:border-alpine-gold hover:text-alpine-gold transition-colors"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/25 text-alpine-cream text-sm font-medium hover:border-alpine-gold hover:text-alpine-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alpine-gold"
                   >
                     <span>Source code</span>
-                    <IoArrowUpOutline className="rotate-45" />
+                    <IoArrowUpOutline aria-hidden="true" className="rotate-45" />
                   </a>
                 )}
               </div>

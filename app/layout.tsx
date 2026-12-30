@@ -33,9 +33,9 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.osworld.dev'),
-  title: 'Oscar Leal | Front-End & Growth Engineer',
+  title: 'Oscar Leal | Marketing Technology Developer',
   description:
-    'Portfolio of Oscar Leal, a Front-End & Growth-Focused Developer in Dallas, TX spanning B2B financial services at Capital One, B2C retail at Abercrombie & Fitch, Oracle partner marketing, and conversion-focused Next.js web builds.',
+    'I connect email, customer data and web tools so marketing teams can launch faster and reach the right customers. Experience at Capital One, Abercrombie & Fitch and Oracle.',
   alternates: {
     canonical: '/',
   },
@@ -43,23 +43,23 @@ export const metadata: Metadata = {
     type: 'website',
     url: 'https://www.osworld.dev',
     siteName: 'Oscar Leal',
-    title: 'Oscar Leal | Front-End & Growth Engineer',
+    title: 'Oscar Leal | Marketing Technology Developer',
     description:
-      'Building scalable B2B & B2C digital campaigns, lifecycle systems, and conversion-focused Next.js web experiences across Capital One, Abercrombie & Fitch, and Oracle.',
+      'I connect email, customer data and web tools so marketing teams can launch faster and reach the right customers. Experience at Capital One, Abercrombie & Fitch and Oracle.',
     images: [
       {
         url: '/oscar-mountains.jpg',
         width: 1200,
         height: 800,
-        alt: 'Oscar Leal in the mountains',
+        alt: 'Oscar Leal standing in front of sunlit mountain peaks',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Oscar Leal | Front-End & Growth Engineer',
+    title: 'Oscar Leal | Marketing Technology Developer',
     description:
-      'Front-End & Growth Engineer across B2B financial services, B2C retail lifecycle systems, and Next.js web platforms.',
+      'I connect email, customer data and web tools so marketing teams can launch faster and reach the right customers.',
     images: ['/oscar-mountains.jpg'],
   },
   robots: {
@@ -88,11 +88,19 @@ export default function RootLayout({
       className={`${plusJakarta.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} dark`}
     >
       <body className="font-sans bg-alpine-obsidian text-alpine-cream antialiased selection:bg-alpine-gold/30 selection:text-alpine-cream">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2.5 focus:rounded-full focus:bg-alpine-gold focus:text-alpine-obsidian focus:font-semibold focus:text-sm focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
         <Toaster position="top-center" toastOptions={{ duration: 5000 }} />
         <QueryProvider>
           <Providers>
             <Navigation />
-            <main className="min-h-screen">{children}</main>
+            <main id="main-content" className="min-h-screen">
+              {children}
+            </main>
             <Footer />
           </Providers>
         </QueryProvider>

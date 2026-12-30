@@ -278,6 +278,7 @@ const StipplePortrait = () => {
       {/* Right 44%: interactive stipple veil that scatters & reveals the photograph underneath on hover */}
       <canvas
         ref={canvasRef}
+        aria-hidden="true"
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         onTouchStart={handleTouchMove}
